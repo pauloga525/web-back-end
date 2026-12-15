@@ -1,5 +1,5 @@
 ﻿from fastapi import APIRouter, HTTPException, Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import Optional, List, Any
 from bson import ObjectId
 from datetime import datetime, timezone
@@ -51,6 +51,8 @@ class CreateEspecialidadDto(BaseModel):
     nivel: Optional[str] = ""
     imagenHero: Optional[str] = ""
     imagenSecundaria: Optional[str] = ""
+    # Encuadre vertical del banner de la página pública: 0 = arriba, 50 = centro, 100 = abajo.
+    encuadreBanner: Optional[int] = Field(default=50, ge=0, le=100)
     videoUrl: Optional[str] = ""
     malla: Optional[Any] = None
     coordinador: Optional[str] = ""
@@ -76,6 +78,7 @@ class UpdateEspecialidadDto(BaseModel):
     nivel: Optional[str] = None
     imagenHero: Optional[str] = None
     imagenSecundaria: Optional[str] = None
+    encuadreBanner: Optional[int] = Field(default=None, ge=0, le=100)
     videoUrl: Optional[str] = None
     malla: Optional[Any] = None
     coordinador: Optional[str] = None
